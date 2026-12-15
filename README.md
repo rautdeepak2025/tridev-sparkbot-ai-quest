@@ -2,7 +2,7 @@
 
 Created by **TriDev Innovations** (`@TriDevInnovations`) for young coders, students, and curious minds!
 
-**[Play Live Online](https://bilowbgt.github.io/tridev-sparkbot-ai-quest/)**
+**[Play Live Online](https://rautdeepak2025.github.io/tridev-sparkbot-ai-quest/)**
 
 ## What Inside
 - **5 Progressive AI & Logic Levels** (`Battery Bridge`, `Laser Switch Lab`, `Smart GlitchByte`, `Train Mini-AI`, `Neural Boss Vault`)
