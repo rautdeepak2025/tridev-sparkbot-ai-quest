@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SparkBot AI Quest — Smart Logic & Mini-ML Lab | TriDev Innovations</title>
+<style>
+  :root {
+    --bg: #0b1024;
+    --panel: #131b38;
+    --card: #1a2448;
+    --border: #2a3970;
+    --cyan: #22d3ee;
+    --gold: #fbbf24;
+    --mint: #34d399;
+    --purple: #a78bfa;
+    --coral: #fb7185;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 18% 15%, #1d2858 0%, #0b1024 60%, #070b18 100%);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  header {
+    width: 100%;
+    max-width: 1220px;
+    background: rgba(19, 27, 56, 0.92);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #22d3ee, #8b5cf6 55%, #f59e0b);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: #0b1024;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill span.val { color: var(--gold); }
+  button {
+    border: none;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+    color: #0b1024;
+  }
+  button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  button:active { transform: translateY(1px); }
+  .btn-cyan { background: linear-gradient(135deg, #22d3ee, #38bdf8); }
+  .btn-gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+  .btn-mint { background: linear-gradient(135deg, #34d399, #10b981); }
+  .btn-purple { background: linear-gradient(135deg, #c084fc, #8b5cf6); color: #fff; }
+  .btn-coral { background: linear-gradient(135deg, #fb7185, #f43f5e); color: #fff; }
+  .btn-dark { background: #222e5c; color: var(--text); border: 1.5px solid var(--border); }
+
+  main {
+    width: 100%;
+    max-width: 1220px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+    gap: 16px;
+  }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: rgba(19, 27, 56, 0.94);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+  .level-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .lvl-btn {
+    background: var(--card);
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+    padding: 7px 11px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+  .lvl-btn.active {
+    background: linear-gradient(135deg, #22d3ee, #6366f1);
+    color: #fff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+  }
+  .lvl-btn.done::after { content: " ✓"; color: #34d399; }
+
+  .stage-wrap {
+    position: relative;
+    background: #080d1f;
+    border: 2px solid #2b3c78;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas#gameCanvas {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    display: block;
+    background: #090e22;
+  }
+  .mission-banner {
+    margin-top: 12px;
+    background: linear-gradient(90deg, rgba(34,211,238,0.14), rgba(167,139,250,0.14));
+    border: 1.5px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .mission-banner h2 {
+    margin: 0 0 3px;
+    font-size: 16px;
+    color: var(--cyan);
+  }
+  .mission-banner p {
+    margin: 0;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  .block-palette {
+    margin-top: 12px;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px;
+    border: 1.5px solid var(--border);
+  }
+  .palette-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .block-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .code-queue {
+    margin-top: 10px;
+    min-height: 48px;
+    background: #0b1024;
+    border: 1.5px dashed #3b4f91;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip {
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0b1024;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .chip.running {
+    outline: 3px solid #fff;
+    box-shadow: 0 0 14px #fbbf24;
+    transform: scale(1.06);
+  }
+
+  /* AI Brain Inspector */
+  .brain-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .subcard {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .subcard h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .state-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .state-node {
+    background: #0e1430;
+    border: 1.5px solid #2b3b75;
+    border-radius: 10px;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    transition: all 0.15s ease;
+  }
+  .state-node.lit {
+    background: linear-gradient(135deg, rgba(52,211,153,0.28), rgba(34,211,238,0.28));
+    border-color: var(--mint);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
+  }
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .metric-box {
+    background: #0d132b;
+    border-radius: 10px;
+    padding: 8px 10px;
+    border: 1px solid #253467;
+  }
+  .metric-box small { color: var(--muted); font-size: 11px; display: block; }
+  .metric-box strong { color: var(--gold); font-size: 15px; }
+  .brain-log {
+    height: 118px;
+    overflow-y: auto;
+    background: #0a0f22;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #a5f3fc;
+    border: 1px solid #243263;
+  }
+  .ml-controls {
+    display: none;
+    margin-top: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ml-controls.show { display: flex; }
+
+  .toast-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 13, 31, 0.82);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    z-index: 10;
+  }
+  .toast-overlay.show { display: flex; }
+  .toast-overlay h2 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: var(--gold);
+  }
+  .toast-overlay p {
+    max-width: 440px;
+    color: #e2e8f0;
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 7, 18, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 40;
+  }
+  .modal-bg.show { display: flex; }
+  .modal-card {
+    max-width: 680px;
+    width: 100%;
+    background: var(--panel);
+    border: 2px solid var(--cyan);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  .modal-card pre {
+    background: #090e21;
+    border: 1px solid #2a3970;
+    border-radius: 12px;
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 12px;
+    color: #67e8f9;
+    line-height: 1.45;
+  }
+  footer {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  footer strong { color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-badge">⚡</div>
+    <div>
+      <h1>SPARKBOT AI QUEST</h1>
+      <small>TriDev Innovations · Smart Logic, A* Pathfinding &amp; Mini-ML Game for Young Coders</small>
+    </div>
+  </div>
+  <div class="top-controls">
+    <div class="pill">⭐ Score: <span class="val" id="scoreVal">0</span></div>
+    <div class="pill">🧠 AI IQ: <span class="val" id="iqVal">100</span></div>
+    <button class="btn-dark" id="btnToggleBrain">👁️ AI Brain Grid: ON</button>
+    <button class="btn-dark" id="btnToggleRival">🤖 GlitchByte AI: SMART</button>
+    <button class="btn-dark" id="btnSound">🔊 Sound: ON</button>
+    <button class="btn-purple" id="btnHowItWorks">💡 How AI Works</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="level-tabs" id="levelTabs"></div>
+
+    <div class="stage-wrap">
+      <canvas id="gameCanvas" width="720" height="450"></canvas>
+      <div class="toast-overlay" id="stageOverlay">
+        <h2 id="ovTitle">Level Complete! ⚡</h2>
+        <p id="ovDesc">SparkBot solved the logic circuit cleanly!</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+          <button class="btn-mint" id="btnNextLevel">Next Challenge ➔</button>
+          <button class="btn-dark" id="btnReplayLevel">Replay Level ↻</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission-banner">
+      <div>
+        <h2 id="missionTitle">Level 1: Battery Bridge</h2>
+        <p id="missionDesc">Collect all glowing Energy Crystals and reach the Quantum Portal! Use Arrow Keys/WASD OR click blocks below.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-cyan" id="btnAiAutoSolve" title="Watch SparkBot compute optimal A* moves">🤖 AI Auto-Pilot</button>
+        <button class="btn-dark" id="btnReset">↻ Reset</button>
+      </div>
+    </div>
+
+    <div class="block-palette" id="blockPalette">
+      <div class="palette-title">
+        <span>🧩 VISUAL BOT CODING LAB (CLICK BLOCKS TO PROGRAM SPARKBOT)</span>
+        <span id="queueCount" style="color:#94a3b8;">0 / 16 blocks</span>
+      </div>
+      <div class="block-btns">
+        <button class="btn-cyan" data-cmd="FWD">⬆ Move Forward</button>
+        <button class="btn-gold" data-cmd="LEFT">⟲ Turn Left</button>
+        <button class="btn-gold" data-cmd="RIGHT">⟳ Turn Right</button>
+        <button class="btn-purple" data-cmd="SHIELD">🛡 Laser Shield (2t)</button>
+        <button class="btn-mint" data-cmd="LOOP2">🔁 Loop Last 2×2</button>
+        <button class="btn-mint" id="btnRunCode">▶ RUN BOT CODE</button>
+        <button class="btn-coral" id="btnClearCode">🗑 Clear</button>
+      </div>
+      <div class="code-queue" id="codeQueue">
+        <span style="color:#64748b; font-size:12px;">Click command blocks above or use Arrow Keys / WASD directly!</span>
+      </div>
+    </div>
+
+    <div class="ml-controls" id="mlControls">
+      <span style="font-size:13px; font-weight:800; color:#fbbf24;">🧪 Train SparkBot's Classifier on Chip #<span id="mlChipNum">1</span>:</span>
+      <button class="btn-mint" id="btnLabelGood">💎 Label GOOD Crystal</button>
+      <button class="btn-coral" id="btnLabelTrap">⚡ Label GLITCH Trap</button>
+      <button class="btn-purple" id="btnTestML">🚀 Run AI Auto-Sorter</button>
+    </div>
+  </section>
+
+  <aside class="panel brain-section">
+    <div class="subcard">
+      <h3>
+        <span>🧠 SparkBot Neural Loop</span>
+        <span id="brainModeBadge" style="color:#34d399; font-size:11px;">A* HEURISTIC ACTIVE</span>
+      </h3>
+      <div class="state-flow">
+        <div class="state-node" id="stSense">1. SENSE<br/><span style="font-size:9px;">Scan Grid</span></div>
+        <div class="state-node" id="stThink">2. THINK<br/><span style="font-size:9px;">Score Paths</span></div>
+        <div class="state-node" id="stPredict">3. PREDICT<br/><span style="font-size:9px;">Check Hazards</span></div>
+        <div class="state-node" id="stAct">4. ACT<br/><span style="font-size:9px;">Execute Move</span></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-box">
+          <small>A* Path Cost (g + h)</small>
+          <strong id="metricPathLen">--</strong>
+        </div>
+        <div class="metric-box">
+          <small>GlitchByte Strategy</small>
+          <strong id="metricRival" style="color:#c084fc;">A* INTERCEPT</strong>
+        </div>
+        <div class="metric-box">
+          <small>Crystals Remaining</small>
+          <strong id="metricGems" style="color:#34d399;">0</strong>
+        </div>
+        <div class="metric-box">
+          <small>Shield / ML Accuracy</small>
+          <strong id="metricExtra" style="color:#38bdf8;">READY</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="subcard">
+      <h3><span>📊 Live AI Decision Map</span><span style="color:#fbbf24; font-size:11px;">REAL-TIME THOUGHTS</span></h3>
+      <canvas id="brainCanvas" width="340" height="175" style="width:100%; border-radius:10px; background:#090e22; border:1px solid #263569;"></canvas>
+    </div>
+
+    <div class="subcard">
+      <h3><span>💻 Bot Telemetry Console</span><span style="color:#94a3b8; font-size:11px;">AI TRACE</span></h3>
+      <div class="brain-log" id="brainLog"></div>
+    </div>
+
+    <div class="subcard" style="background:linear-gradient(135deg, rgba(34,211,238,0.12), rgba(251,191,36,0.1));">
+      <h3><span>🎮 Kid Coder Challenge</span></h3>
+      <p style="margin:0; font-size:12.5px; color:#cbd5e1; line-height:1.5;">
+        Try toggling <strong>AI Brain Grid ON</strong> and <strong>GlitchByte AI: SMART vs RANDOM</strong> in Level 3 &amp; 5 to discover how A* pathfinding beats random guessing — then train SparkBot's mini-brain in Level 4!
+      </p>
+    </div>
+  </aside>
+</main>
+
+<div class="modal-bg" id="howModal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; color:#22d3ee; font-size:20px;">🔬 Inside SparkBot's AI Code (For Young Game Devs!)</h2>
+      <button class="btn-coral" id="btnCloseModal">Close ✕</button>
+    </div>
+    <p style="font-size:13.5px; color:#e2e8f0; line-height:1.55; margin-top:0;">
+      <strong>1. A* Shortest-Path Search:</strong> Every turn, SparkBot evaluates neighboring tiles using <code>score = steps_taken + manhattan_distance_to_goal</code> so it solves mazes cleanly without bumping randomly.
+    </p>
+    <p style="font-size:13.5px; color:#e2e8f0; line-height:1.55;">
+      <strong>2. Smart Adversarial AI (GlitchByte):</strong> Instead of dumb luck, Smart Mode computes intercept paths around walls! Toggle Smart vs Random to see AI intelligence in action.
+    </p>
+    <p style="font-size:13.5px; color:#e2e8f0; line-height:1.55;">
+      <strong>3. Nearest-Centroid Mini Machine Learning (Level 4):</strong> You teach SparkBot with labeled examples <code>(brightness, spike_level)</code>, and SparkBot calculates cluster averages to classify unseen chips automatically!
+    </p>
+    <pre>// Real A* Heuristic used live in SparkBot AI Quest:
+function hCost(x1, y1, x2, y2) {
+  return Math.abs(x1 - x2) + Math.abs(y1 - y2);
+}
+// Nearest-Centroid ML Score in Level 4:
+const distGood = Math.hypot(chip.glow - goodAvg.glow, chip.spikes - goodAvg.spikes);
+const distTrap = Math.hypot(chip.glow - trapAvg.glow, chip.spikes - trapAvg.spikes);
+const prediction = distGood <= distTrap ? "CRYSTAL" : "GLITCH_TRAP";</pre>
+  </div>
+</div>
+
+<footer>
+  Created by <strong>TriDev Innovations (@TriDevInnovations)</strong> · Learn AI, Game Logic &amp; Creative Coding Step by Step!
+</footer>
+
+<script>
+(() => {
+  // ---- Audio Synth (Zero external assets, 100% browser native) ----
+  let soundOn = true;
+  let audioCtx = null;
+  function playTone(freq, dur = 0.09, type = "sine", vol = 0.08) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  // Grid legend:
+  // '.' floor, '#' wall, 'S' start, 'G' crystal gem, 'L' laser hazard, 'K' switch key, 'D' laser door, 'E' portal exit, 'R' rival start
+  const LEVELS = [
+    {
+      name: "1. Battery Bridge",
+      desc: "Collect the glowing Energy Crystals and reach the Quantum Portal! Watch the green A* Brain Grid point the smartest route.",
+      mode: "maze",
+      map: [
+        "############",
+        "#S..#...G..#",
+        "#.#.#.####.#",
+        "#G#...#..#.#",
+        "#.###.#.##.#",
+        "#.....#...E#",
+        "############"
+      ]
+    },
+    {
+      name: "2. Laser Switch Lab",
+      desc: "Hit the Yellow Logic Switch (⚡) to unlock the Laser Door (D), or activate SparkBot's Shield block over lasers!",
+      mode: "maze",
+      map: [
+        "############",
+        "#S..L..K#..#",
+        "###.###.#G.#",
+        "#G..#...D..#",
+        "#.###.###L##",
+        "#.........E#",
+        "############"
+      ]
+    },
+    {
+      name: "3. Smart GlitchByte",
+      desc: "GlitchByte patrols using A* Intercept! Flip 'GlitchByte AI: SMART vs RANDOM' in the top bar to compare intelligence!",
+      mode: "maze",
+      map: [
+        "############",
+        "#S....#...G#",
+        "#.##..#.##.#",
+        "#G..L....R.#",
+        "#.##.###.#.#",
+        "#...G....#E#",
+        "############"
+      ]
+    },
+    {
+      name: "4. Train Mini-AI",
+      desc: "Machine Learning Lab! Teach SparkBot what GOOD Crystals vs GLITCH Traps look like by labeling 4 chips, then run the Auto-Sorter!",
+      mode: "ml"
+    },
+    {
+      name: "5. Neural Boss Vault",
+      desc: "Final Challenge! Flip Switch (⚡), shield past Laser Gates, outsmart GlitchByte AI, grab all 3 Crystals & reach the Core Portal!",
+      mode: "maze",
+      map: [
+        "############",
+        "#S.G#..L..K#",
+        "#.#.#.##.###",
+        "#...L..#G.R#",
+        "###.##.#D###",
+        "#G........E#",
+        "############"
+      ]
+    }
+  ];
+
+  // State
+  const COLS = 12, ROWS = 7, TILE = 56, OX = 24, OY = 28;
+  let currentLevel = 0;
+  let score = 0;
+  let iq = 100;
+  let completedLevels = new Set();
+  let showBrainGrid = true;
+  let rivalSmart = true;
+  let grid = [];
+  let bot = { x: 1, y: 1, dir: 0, shield: 0 }; // dir: 0=R,1=D,2=L,3=U
+  let rival = null;
+  let gems = [];
+  let doorsOpen = false;
+  let portal = { x: 10, y: 5 };
+  let commandQueue = [];
+  let isRunningQueue = false;
+  let isAutoPilot = false;
+  let particles = [];
+  let astarScores = {};
+  let bestPath = [];
+  let tick = 0;
+
+  // Level 4 ML State
+  let mlChips = [];
+  let mlLabeled = [];
+  let mlTestIdx = 0;
+  let mlSortedResults = [];
+  let mlAccuracy = 0;
+
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  const bCanvas = document.getElementById("brainCanvas");
+  const bCtx = bCanvas.getContext("2d");
+
+  function logBrain(msg) {
+    const el = document.getElementById("brainLog");
+    const ts = new Date().toLocaleTimeString([], { minute: "2-digit", second: "2-digit" });
+    el.innerHTML = `<div>[${ts}] ${msg}</div>` + el.innerHTML;
+    if (el.children.length > 28) el.removeChild(el.lastChild);
+  }
+
+  function pulseNode(id) {
+    ["stSense", "stThink", "stPredict", "stAct"].forEach(n => document.getElementById(n).classList.remove("lit"));
+    if (id) document.getElementById(id).classList.add("lit");
+  }
+
+  function spawnParticles(px, py, color, count = 12) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 1 + Math.random() * 3.5;
+      particles.push({ x: px, y: py, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 28, max: 28, color });
+    }
+  }
+
+  function buildTabs() {
+    const wrap = document.getElementById("levelTabs");
+    wrap.innerHTML = "";
+    LEVELS.forEach((lv, i) => {
+      const b = document.createElement("button");
+      b.className = "lvl-btn" + (i === currentLevel ? " active" : "") + (completedLevels.has(i) ? " done" : "");
+      b.textContent = lv.name;
+      b.onclick = () => loadLevel(i);
+      wrap.appendChild(b);
+    });
+  }
+
+  function initMLChips() {
+    // Clean separable dataset: glow (0..100 brightness), spikes (0..100 danger)
+    mlChips = [
+      { id: 1, glow: 82, spikes: 18, truth: "GOOD", pred: null },
+      { id: 2, glow: 22, spikes: 84, truth: "TRAP", pred: null },
+      { id: 3, glow: 76, spikes: 28, truth: "GOOD", pred: null },
+      { id: 4, glow: 28, spikes: 75, truth: "TRAP", pred: null },
+      { id: 5, glow: 88, spikes: 24, truth: "GOOD", pred: null },
+      { id: 6, glow: 18, spikes: 89, truth: "TRAP", pred: null },
+      { id: 7, glow: 69, spikes: 32, truth: "GOOD", pred: null },
+      { id: 8, glow: 34, spikes: 68, truth: "TRAP", pred: null }
+    ];
+    mlLabeled = [];
+    mlTestIdx = 0;
+    mlSortedResults = [];
+    mlAccuracy = 0;
+  }
+
+  function loadLevel(idx) {
+    currentLevel = idx;
+    isRunningQueue = false;
+    isAutoPilot = false;
+    commandQueue = [];
+    renderQueue();
+    document.getElementById("stageOverlay").classList.remove("show");
+    const lv = LEVELS[idx];
+    document.getElementById("missionTitle").textContent = "Level " + lv.name;
+    document.getElementById("missionDesc").textContent = lv.desc;
+    const isML = lv.mode === "ml";
+    document.getElementById("blockPalette").style.display = isML ? "none" : "block";
+    document.getElementById("mlControls").classList.toggle("show", isML);
+    document.getElementById("btnAiAutoSolve").style.display = isML ? "none" : "inline-block";
+
+    if (isML) {
+      initMLChips();
+      document.getElementById("brainModeBadge").textContent = "MINI-ML CLASSIFIER";
+      document.getElementById("mlChipNum").textContent = "1";
+      logBrain("🤖 ML Lab Ready: Label first 4 chips so SparkBot learns Good vs Glitch features!");
+      updateMetrics();
+      buildTabs();
+      return;
+    }
+
+    document.getElementById("brainModeBadge").textContent = "A* HEURISTIC ACTIVE";
+    grid = lv.map.map(row => row.split(""));
+    gems = [];
+    rival = null;
+    doorsOpen = false;
+    bot = { x: 1, y: 1, dir: 0, shield: 0 };
+
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const ch = grid[y][x];
+        if (ch === "S") { bot.x = x; bot.y = y; grid[y][x] = "."; }
+        else if (ch === "G") { gems.push({ x, y, collected: false }); grid[y][x] = "."; }
+        else if (ch === "E") { portal = { x, y }; }
+        else if (ch === "R") { rival = { x, y, stun: 0 }; grid[y][x] = "."; }
+      }
+    }
+    computeAStar();
+    logBrain(`Loaded ${lv.name}. Computed A* path (${bestPath.length} steps).`);
+    pulseNode("stSense");
+    updateMetrics();
+    buildTabs();
+  }
+
+  function isWalkable(x, y, allowShieldLaser = false, forRival = false) {
+    if (x < 0 || y < 0 || x >= COLS || y >= ROWS) return false;
+    const ch = grid[y][x];
+    if (ch === "#") return false;
+    if (ch === "D" && !doorsOpen) return false;
+    if (ch === "L") {
+      if (forRival) return false;
+      if (!allowShieldLaser && bot.shield <= 0) return false;
+    }
+    return true;
+  }
+
+  function findShortestPath(sx, sy, tx, ty, allowShieldLaser = false, forRival = false) {
+    const key = (x, y) => `${x},${y}`;
+    const open = [{ x: sx, y: sy, g: 0, h: Math.abs(sx - tx) + Math.abs(sy - ty), path: [] }];
+    const bestG = { [key(sx, sy)]: 0 };
+    const scores = {};
+    while (open.length) {
+      open.sort((a, b) => (a.g + a.h) - (b.g + b.h));
+      const cur = open.shift();
+      scores[key(cur.x, cur.y)] = cur.g + cur.h;
+      if (cur.x === tx && cur.y === ty) return { path: cur.path, scores };
+      for (const [dx, dy] of [[1,0],[0,1],[-1,0],[0,-1]]) {
+        const nx = cur.x + dx, ny = cur.y + dy;
+        if (!isWalkable(nx, ny, allowShieldLaser, forRival)) continue;
+        const ng = cur.g + 1;
+        const k = key(nx, ny);
+        if (bestG[k] === undefined || ng < bestG[k]) {
+          bestG[k] = ng;
+          open.push({ x: nx, y: ny, g: ng, h: Math.abs(nx - tx) + Math.abs(ny - ty), path: [...cur.path, { x: nx, y: ny }] });
+        }
+      }
+    }
+    return { path: [], scores };
+  }
+
+  function computeTargetForBot() {
+    // Priority: unopened switch if closed door blocks gems/exit -> nearest crystal -> exit
+    const remainingGems = gems.filter(g => !g.collected);
+    if (!doorsOpen) {
+      for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) {
+          if (grid[y][x] === "K") {
+            const pExit = findShortestPath(bot.x, bot.y, portal.x, portal.y, true);
+            if (!pExit.path.length) return { x, y };
+          }
+        }
+      }
+    }
+    if (remainingGems.length) {
+      let best = remainingGems[0], bestLen = 999;
+      for (const g of remainingGems) {
+        const r = findShortestPath(bot.x, bot.y, g.x, g.y, true);
+        if (r.path.length && r.path.length < bestLen) { bestLen = r.path.length; best = g; }
+      }
+      return best;
+    }
+    return portal;
+  }
+
+  function computeAStar() {
+    if (LEVELS[currentLevel].mode === "ml") return;
+    const target = computeTargetForBot();
+    const res = findShortestPath(bot.x, bot.y, target.x, target.y, bot.shield > 0);
+    if (!res.path.length) {
+      const resShield = findShortestPath(bot.x, bot.y, target.x, target.y, true);
+      bestPath = resShield.path;
+      astarScores = resShield.scores;
+    } else {
+      bestPath = res.path;
+      astarScores = res.scores;
+    }
+  }
+
+  function stepRival() {
+    if (!rival || LEVELS[currentLevel].mode === "ml") return;
+    if (rivalSmart) {
+      const res = findShortestPath(rival.x, rival.y, bot.x, bot.y, false, true);
+      if (res.path.length) {
+        rival.x = res.path[0].x;
+        rival.y = res.path[0].y;
+        logBrain(`👾 GlitchByte (SMART A*) intercepts toward (${rival.x},${rival.y})`);
+      }
+    } else {
+      const dirs = [[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy]) => isWalkable(rival.x + dx, rival.y + dy, false, true));
+      if (dirs.length) {
+        const [dx, dy] = dirs[Math.floor(Math.random() * dirs.length)];
+        rival.x += dx; rival.y += dy;
+        logBrain(`🎲 GlitchByte (RANDOM) wandered blindly to (${rival.x},${rival.y})`);
+      }
+    }
+    if (rival.x === bot.x && rival.y === bot.y) {
+      if (bot.shield > 0) {
+        logBrain("🛡 Shield repelled GlitchByte!");
+        playTone(620, 0.14, "triangle");
+      } else {
+        playTone(150, 0.25, "sawtooth", 0.1);
+        showOverlay("GlitchByte Caught You!", "Tip: Try Shield or flip GlitchByte AI to experiment, or take an alternate route!", false);
+      }
+    }
+  }
+
+  function moveBot(dx, dy) {
+    if (LEVELS[currentLevel].mode === "ml") return;
+    pulseNode("stThink");
+    const nx = bot.x + dx, ny = bot.y + dy;
+    if (dx === 1) bot.dir = 0; else if (dy === 1) bot.dir = 1; else if (dx === -1) bot.dir = 2; else if (dy === -1) bot.dir = 3;
+
+    if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || grid[ny][nx] === "#") {
+      playTone(180, 0.08, "square", 0.05);
+      logBrain("🧱 Wall collision avoided.");
+      return;
+    }
+    if (grid[ny][nx] === "D" && !doorsOpen) {
+      playTone(190, 0.1, "square", 0.06);
+      logBrain("🔒 Laser Door locked! Collect Yellow Switch (⚡) first.");
+      return;
+    }
+    if (grid[ny][nx] === "L" && bot.shield <= 0) {
+      playTone(140, 0.22, "sawtooth", 0.1);
+      spawnParticles(OX + nx * TILE + 28, OY + ny * TILE + 28, "#fb7185", 16);
+      showOverlay("Laser Zap!", "Activate your 🛡 Shield block before stepping through active lasers!", false);
+      return;
+    }
+
+    pulseNode("stAct");
+    bot.x = nx; bot.y = ny;
+    if (bot.shield > 0) bot.shield--;
+    playTone(420, 0.06, "sine", 0.05);
+
+    if (grid[ny][nx] === "K" && !doorsOpen) {
+      doorsOpen = true;
+      grid[ny][nx] = ".";
+      iq += 15; score += 100;
+      playTone(740, 0.16, "triangle", 0.09);
+      spawnParticles(OX + nx * TILE + 28, OY + ny * TILE + 28, "#fbbf24", 18);
+      logBrain("⚡ Switch triggered! Laser Doors OPENED (+100 pts)");
+    }
+
+    for (const g of gems) {
+      if (!g.collected && g.x === nx && g.y === ny) {
+        g.collected = true;
+        score += 150; iq += 10;
+        playTone(880, 0.14, "sine", 0.09);
+        spawnParticles(OX + nx * TILE + 28, OY + ny * TILE + 28, "#22d3ee", 18);
+        logBrain("💎 Crystal captured! Score +150.");
+      }
+    }
+
+    pulseNode("stPredict");
+    stepRival();
+    computeAStar();
+    updateMetrics();
+
+    if (nx === portal.x && ny === portal.y) {
+      const rem = gems.filter(g => !g.collected).length;
+      if (rem > 0) {
+        logBrain(`⚠ Portal needs ${rem} more Crystal(s)!`);
+        playTone(300, 0.12, "triangle");
+      } else {
+        score += 300; iq += 25;
+        completedLevels.add(currentLevel);
+        playTone(523, 0.1); setTimeout(() => playTone(659, 0.1), 90); setTimeout(() => playTone(784, 0.2), 180);
+        spawnParticles(OX + nx * TILE + 28, OY + ny * TILE + 28, "#34d399", 28);
+        buildTabs();
+        updateMetrics();
+        const isLast = currentLevel === LEVELS.length - 1;
+        showOverlay(
+          isLast ? "🎉 Grand AI Champion!" : "Level Cleared! ⚡",
+          isLast ? `You beat all 5 AI & Logic quests with Score ${score} and AI IQ ${iq}!` : `Awesome logic! SparkBot solved ${LEVELS[currentLevel].name} cleanly (+300 pts)!`,
+          true
+        );
+      }
+    }
+  }
+
+  function showOverlay(title, desc, canAdvance) {
+    isRunningQueue = false;
+    isAutoPilot = false;
+    document.getElementById("ovTitle").textContent = title;
+    document.getElementById("ovDesc").textContent = desc;
+    document.getElementById("btnNextLevel").style.display = (canAdvance && currentLevel < LEVELS.length - 1) ? "inline-block" : "none";
+    document.getElementById("stageOverlay").classList.add("show");
+  }
+
+  function updateMetrics() {
+    document.getElementById("scoreVal").textContent = score;
+    document.getElementById("iqVal").textContent = iq;
+    if (LEVELS[currentLevel].mode === "ml") {
+      document.getElementById("metricPathLen").textContent = `${mlLabeled.length}/4 trained`;
+      document.getElementById("metricRival").textContent = "CENTROID ML";
+      document.getElementById("metricGems").textContent = `${mlChips.length - mlLabeled.length} unseen`;
+      document.getElementById("metricExtra").textContent = mlSortedResults.length ? `${mlAccuracy}% ACC` : "TRAINING";
+    } else {
+      document.getElementById("metricPathLen").textContent = bestPath.length ? `${bestPath.length} steps` : "Done";
+      document.getElementById("metricRival").textContent = rival ? (rivalSmart ? "A* INTERCEPT" : "RANDOM WALK") : "NONE";
+      document.getElementById("metricGems").textContent = gems.filter(g => !g.collected).length;
+      document.getElementById("metricExtra").textContent = bot.shield > 0 ? `SHIELD (${bot.shield}t)` : "READY";
+    }
+  }
+
+  // ---- Block Coding ----
+  const CMD_COLORS = { FWD: "#22d3ee", LEFT: "#fbbf24", RIGHT: "#fbbf24", SHIELD: "#c084fc" };
+  function renderQueue(activeIdx = -1) {
+    const q = document.getElementById("codeQueue");
+    document.getElementById("queueCount").textContent = `${commandQueue.length} / 16 blocks`;
+    if (!commandQueue.length) {
+      q.innerHTML = `<span style="color:#64748b; font-size:12px;">Click command blocks above or use Arrow Keys / WASD directly!</span>`;
+      return;
+    }
+    q.innerHTML = "";
+    commandQueue.forEach((cmd, idx) => {
+      const el = document.createElement("div");
+      el.className = "chip" + (idx === activeIdx ? " running" : "");
+      el.style.background = CMD_COLORS[cmd] || "#34d399";
+      el.textContent = `${idx + 1}. ${cmd}`;
+      el.title = "Click to remove block";
+      el.onclick = () => {
+        if (isRunningQueue) return;
+        commandQueue.splice(idx, 1);
+        renderQueue();
+      };
+      q.appendChild(el);
+    });
+  }
+
+  document.querySelectorAll("[data-cmd]").forEach(btn => {
+    btn.onclick = () => {
+      if (isRunningQueue || LEVELS[currentLevel].mode === "ml") return;
+      const cmd = btn.getAttribute("data-cmd");
+      if (cmd === "LOOP2") {
+        if (commandQueue.length >= 2 && commandQueue.length + 2 <= 16) {
+          commandQueue.push(commandQueue[commandQueue.length - 2], commandQueue[commandQueue.length - 1]);
+          playTone(540, 0.07);
+        }
+      } else if (commandQueue.length < 16) {
+        commandQueue.push(cmd);
+        playTone(460, 0.06);
+      }
+      renderQueue();
+    };
+  });
+
+  document.getElementById("btnClearCode").onclick = () => {
+    if (isRunningQueue) return;
+    commandQueue = [];
+    renderQueue();
+  };
+
+  document.getElementById("btnRunCode").onclick = async () => {
+    if (isRunningQueue || !commandQueue.length || LEVELS[currentLevel].mode === "ml") return;
+    isRunningQueue = true;
+    logBrain(`▶ Executing ${commandQueue.length} programmed bot blocks...`);
+    const DIRS = [[1,0],[0,1],[-1,0],[0,-1]];
+    for (let i = 0; i < commandQueue.length; i++) {
+      if (!isRunningQueue) break;
+      renderQueue(i);
+      const c = commandQueue[i];
+      if (c === "FWD") {
+        const [dx, dy] = DIRS[bot.dir];
+        moveBot(dx, dy);
+      } else if (c === "LEFT") {
+        bot.dir = (bot.dir + 3) % 4;
+        playTone(390, 0.05);
+      } else if (c === "RIGHT") {
+        bot.dir = (bot.dir + 1) % 4;
+        playTone(450, 0.05);
+      } else if (c === "SHIELD") {
+        bot.shield = 2;
+        playTone(680, 0.12, "triangle");
+        logBrain("🛡 Laser Shield activated for 2 turns!");
+        updateMetrics();
+      }
+      await new Promise(r => setTimeout(r, 340));
+    }
+    isRunningQueue = false;
+    renderQueue(-1);
+  };
+
+  document.getElementById("btnAiAutoSolve").onclick = async () => {
+    if (isAutoPilot || isRunningQueue || LEVELS[currentLevel].mode === "ml") return;
+    isAutoPilot = true;
+    logBrain("🤖 AI Auto-Pilot engaged! Running A* path step-by-step...");
+    for (let step = 0; step < 45; step++) {
+      if (!isAutoPilot || document.getElementById("stageOverlay").classList.contains("show")) break;
+      computeAStar();
+      if (!bestPath.length) break;
+      const nxt = bestPath[0];
+      if (grid[nxt.y][nxt.x] === "L" && bot.shield <= 0) {
+        bot.shield = 2;
+        logBrain("🤖 AI Auto-Pilot triggered Laser Shield ahead of hazard!");
+      }
+      moveBot(nxt.x - bot.x, nxt.y - bot.y);
+      await new Promise(r => setTimeout(r, 240));
+    }
+    isAutoPilot = false;
+  };
+
+  // ---- ML Classifier (Level 4) ----
+  function labelCurrentChip(lbl) {
+    if (mlLabeled.length >= 4) return;
+    const chip = mlChips[mlLabeled.length];
+    chip.pred = lbl;
+    mlLabeled.push({ ...chip, userLabel: lbl });
+    playTone(lbl === "GOOD" ? 660 : 320, 0.1);
+    logBrain(`🧪 Labeled Chip #${chip.id} (Glow=${chip.glow}, Spikes=${chip.spikes}) as ${lbl}`);
+    document.getElementById("mlChipNum").textContent = Math.min(4, mlLabeled.length + 1);
+    updateMetrics();
+  }
+
+  document.getElementById("btnLabelGood").onclick = () => labelCurrentChip("GOOD");
+  document.getElementById("btnLabelTrap").onclick = () => labelCurrentChip("TRAP");
+  document.getElementById("btnTestML").onclick = () => {
+    if (mlLabeled.length < 2) {
+      logBrain("⚠ Train at least 2 chips (Good + Trap) first!");
+      playTone(220, 0.14, "square");
+      return;
+    }
+    const goods = mlLabeled.filter(c => c.userLabel === "GOOD");
+    const traps = mlLabeled.filter(c => c.userLabel === "TRAP");
+    if (!goods.length || !traps.length) {
+      logBrain("⚠ Label at least 1 GOOD crystal AND 1 GLITCH trap so AI learns both!");
+      return;
+    }
+    const avg = arr => ({
+      glow: arr.reduce((s, x) => s + x.glow, 0) / arr.length,
+      spikes: arr.reduce((s, x) => s + x.spikes, 0) / arr.length,
+    });
+    const gC = avg(goods), tC = avg(traps);
+    mlSortedResults = [];
+    let correct = 0;
+    for (let i = mlLabeled.length; i < mlChips.length; i++) {
+      const ch = mlChips[i];
+      const dG = Math.hypot(ch.glow - gC.glow, ch.spikes - gC.spikes);
+      const dT = Math.hypot(ch.glow - tC.glow, ch.spikes - tC.spikes);
+      const pred = dG <= dT ? "GOOD" : "TRAP";
+      ch.pred = pred;
+      if (pred === ch.truth) correct++;
+      mlSortedResults.push({ id: ch.id, pred, truth: ch.truth, ok: pred === ch.truth });
+    }
+    mlAccuracy = Math.round((correct / mlSortedResults.length) * 100);
+    score += correct * 80;
+    iq += 30;
+    logBrain(`🚀 AI Sorter finished! Accuracy=${mlAccuracy}% (${correct}/${mlSortedResults.length} right)`);
+    playTone(784, 0.2);
+    updateMetrics();
+    if (mlAccuracy >= 75) {
+      completedLevels.add(currentLevel);
+      buildTabs();
+      setTimeout(() => showOverlay("Mini-AI Classifier Trained! 🧠", `SparkBot learned your feature weights and classified unseen chips with ${mlAccuracy}% accuracy!`, true), 900);
+    }
+  };
+
+  // ---- Controls & Toggles ----
+  window.addEventListener("keydown", e => {
+    if (document.getElementById("howModal").classList.contains("show")) return;
+    if (LEVELS[currentLevel].mode === "ml") return;
+    const map = {
+      ArrowRight: [1, 0], d: [1, 0], D: [1, 0],
+      ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0],
+      ArrowUp: [0, -1], w: [0, -1], W: [0, -1],
+      ArrowDown: [0, 1], s: [0, 1], S: [0, 1]
+    };
+    if (map[e.key]) {
+      e.preventDefault();
+      moveBot(map[e.key][0], map[e.key][1]);
+    } else if (e.key === " ") {
+      e.preventDefault();
+      bot.shield = 2;
+      playTone(680, 0.12, "triangle");
+      updateMetrics();
+    }
+  });
+
+  document.getElementById("btnToggleBrain").onclick = e => {
+    showBrainGrid = !showBrainGrid;
+    e.target.textContent = `👁️ AI Brain Grid: ${showBrainGrid ? "ON" : "OFF"}`;
+  };
+  document.getElementById("btnToggleRival").onclick = e => {
+    rivalSmart = !rivalSmart;
+    e.target.textContent = `🤖 GlitchByte AI: ${rivalSmart ? "SMART" : "RANDOM"}`;
+    updateMetrics();
+  };
+  document.getElementById("btnSound").onclick = e => {
+    soundOn = !soundOn;
+    e.target.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+  };
+  document.getElementById("btnReset").onclick = () => loadLevel(currentLevel);
+  document.getElementById("btnReplayLevel").onclick = () => loadLevel(currentLevel);
+  document.getElementById("btnNextLevel").onclick = () => loadLevel((currentLevel + 1) % LEVELS.length);
+  document.getElementById("btnHowItWorks").onclick = () => document.getElementById("howModal").classList.add("show");
+  document.getElementById("btnCloseModal").onclick = () => document.getElementById("howModal").classList.remove("show");
+
+  // ---- Drawing Loops ----
+  function drawMazeGame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Ambient starfield
+    for (let i = 0; i < 28; i++) {
+      const sx = (i * 97 + tick * 0.25) % 720;
+      const sy = (i * 53) % 450;
+      ctx.fillStyle = "rgba(148, 163, 184, 0.22)";
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+
+    const pathSet = new Set(bestPath.map(p => `${p.x},${p.y}`));
+
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const px = OX + x * TILE, py = OY + y * TILE;
+        const ch = grid[y][x];
+        if (ch === "#") {
+          ctx.fillStyle = "#1e2a58";
+          ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+          ctx.strokeStyle = "#3b4f94";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(px + 3, py + 3, TILE - 6, TILE - 6);
+        } else {
+          ctx.fillStyle = "#0e1633";
+          ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+          ctx.strokeStyle = "#192550";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(px + 2, py + 2, TILE - 4, TILE - 4);
+
+          if (showBrainGrid && pathSet.has(`${x},${y}`)) {
+            ctx.fillStyle = "rgba(52, 211, 153, 0.17)";
+            ctx.fillRect(px + 4, py + 4, TILE - 8, TILE - 8);
+            ctx.fillStyle = "#34d399";
+            ctx.beginPath();
+            ctx.arc(px + TILE / 2, py + TILE / 2, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (showBrainGrid && astarScores[`${x},${y}`] !== undefined) {
+            ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
+            ctx.font = "bold 10px monospace";
+            ctx.fillText(astarScores[`${x},${y}`], px + 6, py + 15);
+          }
+
+          if (ch === "L") {
+            const pulse = 0.65 + 0.35 * Math.sin(tick * 0.14);
+            ctx.fillStyle = `rgba(251, 113, 133, ${0.22 * pulse})`;
+            ctx.fillRect(px + 4, py + 4, TILE - 8, TILE - 8);
+            ctx.strokeStyle = "#fb7185";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(px + 8, py + 28); ctx.lineTo(px + 48, py + 28);
+            ctx.stroke();
+          } else if (ch === "K") {
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath();
+            ctx.arc(px + 28, py + 28, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#0b1024";
+            ctx.font = "bold 14px sans-serif";
+            ctx.fillText("⚡", px + 21, py + 33);
+          } else if (ch === "D" && !doorsOpen) {
+            ctx.fillStyle = "rgba(245, 158, 11, 0.3)";
+            ctx.fillRect(px + 6, py + 6, TILE - 12, TILE - 12);
+            ctx.strokeStyle = "#fbbf24";
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(px + 8, py + 8, TILE - 16, TILE - 16);
+          } else if (ch === "E") {
+            const r = 16 + 3 * Math.sin(tick * 0.1);
+            const grad = ctx.createRadialGradient(px + 28, py + 28, 3, px + 28, py + 28, r);
+            grad.addColorStop(0, "#fff");
+            grad.addColorStop(0.5, "#34d399");
+            grad.addColorStop(1, "rgba(52,211,153,0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(px + 28, py + 28, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    // Crystals
+    gems.forEach((g, idx) => {
+      if (g.collected) return;
+      const px = OX + g.x * TILE + 28;
+      const py = OY + g.y * TILE + 28 + Math.sin(tick * 0.1 + idx) * 3;
+      ctx.fillStyle = "#22d3ee";
+      ctx.beginPath();
+      ctx.moveTo(px, py - 13); ctx.lineTo(px + 11, py);
+      ctx.lineTo(px, py + 13); ctx.lineTo(px - 11, py);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#e0f2fe";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+
+    // Rival GlitchByte
+    if (rival) {
+      const rx = OX + rival.x * TILE + 28;
+      const ry = OY + rival.y * TILE + 28;
+      ctx.fillStyle = "#f43f5e";
+      ctx.beginPath();
+      ctx.arc(rx, ry, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(rx - 7, ry - 4, 4, 5);
+      ctx.fillRect(rx + 3, ry - 4, 4, 5);
+      ctx.strokeStyle = "#fda4af";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(rx - 18, ry - 18, 36, 36);
+    }
+
+    // SparkBot Hero
+    const bx = OX + bot.x * TILE + 28;
+    const by = OY + bot.y * TILE + 28 + Math.sin(tick * 0.12) * 1.8;
+    if (bot.shield > 0) {
+      ctx.strokeStyle = "#a78bfa";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(bx, by, 23, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath();
+    ctx.roundRect(bx - 16, by - 14, 32, 28, 8);
+    ctx.fill();
+    ctx.fillStyle = "#0b1024";
+    ctx.fillRect(bx - 11, by - 7, 22, 12);
+    // Friendly animated glowing eyes
+    ctx.fillStyle = "#34d399";
+    ctx.beginPath();
+    ctx.arc(bx - 5, by - 1, 3, 0, Math.PI * 2);
+    ctx.arc(bx + 5, by - 1, 3, 0, Math.PI * 2);
+    ctx.fill();
+    // Antenna
+    ctx.strokeStyle = "#fbbf24";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(bx, by - 14); ctx.lineTo(bx, by - 22);
+    ctx.stroke();
+    ctx.fillStyle = "#fbbf24";
+    ctx.beginPath();
+    ctx.arc(bx, by - 23, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Particles
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.life--;
+      ctx.globalAlpha = p.life / p.max;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - 2, p.y - 2, 5, 5);
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function drawMLGame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0e1532";
+    ctx.fillRect(24, 24, 672, 402);
+    ctx.strokeStyle = "#2b3b75";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(24, 24, 672, 402);
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 18px Inter, sans-serif";
+    ctx.fillText("🤖 LEVEL 4: TRAIN SPARKBOT'S MINI MACHINE LEARNING BRAIN", 46, 58);
+
+    const activeIdx = mlLabeled.length < 4 ? mlLabeled.length : -1;
+    mlChips.forEach((ch, idx) => {
+      const col = idx % 4, row = Math.floor(idx / 4);
+      const x = 52 + col * 162, y = 84 + row * 165;
+      ctx.fillStyle = idx === activeIdx ? "#1f2e64" : "#131c42";
+      ctx.beginPath();
+      ctx.roundRect(x, y, 146, 145, 14);
+      ctx.fill();
+      ctx.strokeStyle = idx === activeIdx ? "#fbbf24" : (ch.pred === "GOOD" ? "#34d399" : (ch.pred === "TRAP" ? "#fb7185" : "#2f4180"));
+      ctx.lineWidth = idx === activeIdx ? 3 : 2;
+      ctx.stroke();
+
+      // Draw crystal/chip visual matching features (high glow = bright cyan diamond, high spikes = red spiky glitch)
+      const cx = x + 73, cy = y + 60;
+      const isHighSpikes = ch.spikes > 50;
+      ctx.fillStyle = isHighSpikes ? "#fb7185" : "#22d3ee";
+      ctx.beginPath();
+      if (isHighSpikes) {
+        for (let k = 0; k < 8; k++) {
+          const ang = k * Math.PI / 4;
+          const r = k % 2 === 0 ? 24 : 11;
+          const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r;
+          k === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+      } else {
+        ctx.moveTo(cx, cy - 22); ctx.lineTo(cx + 20, cy); ctx.lineTo(cx, cy + 22); ctx.lineTo(cx - 20, cy);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 12px monospace";
+      ctx.fillText(`Chip #${ch.id} · Glow:${ch.glow}`, x + 14, y + 104);
+      ctx.fillText(`Spikes:${ch.spikes}`, x + 14, y + 120);
+      if (ch.pred) {
+        ctx.fillStyle = ch.pred === "GOOD" ? "#34d399" : "#fb7185";
+        ctx.fillText(idx < 4 ? `LABELED: ${ch.pred}` : `AI PRED: ${ch.pred}`, x + 14, y + 137);
+      }
+    });
+  }
+
+  function drawBrainPlot() {
+    bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+    // Axis grid
+    bCtx.strokeStyle = "#19244f";
+    bCtx.lineWidth = 1;
+    for (let x = 20; x < 340; x += 28) { bCtx.beginPath(); bCtx.moveTo(x, 0); bCtx.lineTo(x, 175); bCtx.stroke(); }
+    for (let y = 20; y < 175; y += 28) { bCtx.beginPath(); bCtx.moveTo(0, y); bCtx.lineTo(340, y); bCtx.stroke(); }
+
+    if (LEVELS[currentLevel].mode === "ml") {
+      bCtx.fillStyle = "#94a3b8";
+      bCtx.font = "11px monospace";
+      bCtx.fillText("Feature Space: Glow (X) vs Spikes (Y)", 12, 16);
+      mlChips.forEach(c => {
+        const px = 28 + (c.glow / 100) * 280;
+        const py = 158 - (c.spikes / 100) * 130;
+        bCtx.fillStyle = c.pred === "GOOD" ? "#34d399" : (c.pred === "TRAP" ? "#fb7185" : "#64748b");
+        bCtx.beginPath();
+        bCtx.arc(px, py, c.pred ? 7 : 5, 0, Math.PI * 2);
+        bCtx.fill();
+      });
+    } else {
+      // Plot live A* search frontier vs heuristic efficiency bar
+      bCtx.fillStyle = "#38bdf8";
+      bCtx.font = "bold 11px monospace";
+      bCtx.fillText("LIVE A* SEARCH SCORES (LOWER = CLOSER)", 12, 18);
+      const pts = Object.entries(astarScores).slice(0, 14);
+      pts.forEach(([k, val], idx) => {
+        const bx = 14 + idx * 22;
+        const bh = Math.min(115, val * 8 + 14);
+        bCtx.fillStyle = idx < bestPath.length ? "#34d399" : "#3b82f6";
+        bCtx.fillRect(bx, 158 - bh, 15, bh);
+        bCtx.fillStyle = "#cbd5e1";
+        bCtx.font = "9px monospace";
+        bCtx.fillText(val, bx + 2, 170);
+      });
+    }
+  }
+
+  function loop() {
+    tick++;
+    if (LEVELS[currentLevel].mode === "ml") drawMLGame();
+    else drawMazeGame();
+    drawBrainPlot();
+    requestAnimationFrame(loop);
+  }
+
+  loadLevel(0);
+  loop();
+})();
+</script>
+</body>
+</html>
